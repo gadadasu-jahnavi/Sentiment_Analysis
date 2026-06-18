@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Sentiment Analysis{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .gradient-bg {
+            background: radial-gradient(circle at top left, #f97316 0, transparent 45%),
+                        radial-gradient(circle at top right, #22c55e 0, transparent 45%),
+                        radial-gradient(circle at bottom left, #3b82f6 0, transparent 45%),
+                        radial-gradient(circle at bottom right, #a855f7 0, transparent 45%),
+                        linear-gradient(120deg, #0f172a 0%, #020617 100%);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.83);
+            backdrop-filter: blur(14px);
+        }
+        .nav-link-active {
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35);
+        }
+        .hero-orbit {
+            position: absolute;
+            inset: -40px;
+            border-radius: 9999px;
+            border: 1px dashed rgba(148, 163, 184, 0.4);
+            mask-image: radial-gradient(circle at center, black 40%, transparent 70%);
+        }
+        @keyframes float-soft {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes fade-up {
+            0% { opacity: 0; transform: translateY(14px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .animate-float-soft {
+            animation: float-soft 6s ease-in-out infinite;
+        }
+        .animate-fade-up {
+            animation: fade-up 0.7s ease-out both;
+        }
+        .card-tilt {
+            transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease;
+        }
+        .card-tilt:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.18);
+        }
+        .badge-glow {
+            background-image: linear-gradient(90deg, #22c55e, #3b82f6, #a855f7);
+            background-size: 180% 100%;
+            animation: shimmer 6s linear infinite;
+        }
+        .history-item {
+            animation: fade-up 0.4s ease-out both;
+        }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <header class="sticky top-0 z-50 glass border-b border-white/30">
+        <nav class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <a href="/" class="flex items-center gap-2 font-semibold text-gray-900">
+                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white">
+                        <i data-feather="activity" class="w-5 h-5"></i>
+                    </span>
+                    <span>Sentiment</span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-2">
+                    <a href="/" class="px-3 py-2 rounded-lg text-sm font-semibold transition-colors {% if active_page=='home' %}bg-blue-600 text-white{% else %}text-gray-700 hover:bg-white/70{% endif %}">Home</a>
+                    <a href="/about" class="px-3 py-2 rounded-lg text-sm font-semibold transition-colors {% if active_page=='about' %}bg-blue-600 text-white{% else %}text-gray-700 hover:bg-white/70{% endif %}">About</a>
+                    <a href="/product" class="px-3 py-2 rounded-lg text-sm font-semibold transition-colors {% if active_page=='product' %}bg-blue-600 text-white{% else %}text-gray-700 hover:bg-white/70{% endif %}">Product</a>
+                    <a href="/contact" class="px-3 py-2 rounded-lg text-sm font-semibold transition-colors {% if active_page=='contact' %}bg-blue-600 text-white{% else %}text-gray-700 hover:bg-white/70{% endif %}">Contact</a>
+                    <a href="/predict" class="ml-2 inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors {% if active_page=='predict' %}bg-gray-900 text-white{% else %}bg-blue-600 text-white hover:bg-blue-700{% endif %}">
+                        <i data-feather="zap" class="w-4 h-4"></i>
+                        Predict
+                    </a>
+                </div>
+
+                <button id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-lg hover:bg-white/70" aria-label="Open menu">
+                    <i data-feather="menu" class="w-5 h-5 text-gray-800"></i>
+                </button>
+            </div>
+
+            <div id="mobileMenu" class="md:hidden hidden pb-4">
+                <div class="grid gap-2">
+                    <a href="/" class="px-3 py-2 rounded-lg text-sm font-semibold transition-colors {% if active_page=='home' %}bg-blue-600 text-white{% else %}text-gray-700 hover:bg-white/70{% endif %}">Home</a>
+                    <a href="/about" class="px-3 py-2 rounded-lg text-sm font-semibold transition-colors {% if active_page=='about' %}bg-blue-600 text-white{% else %}text-gray-700 hover:bg-white/70{% endif %}">About</a>
+                    <a href="/product" class="px-3 py-2 rounded-lg text-sm font-semibold transition-colors {% if active_page=='product' %}bg-blue-600 text-white{% else %}text-gray-700 hover:bg-white/70{% endif %}">Product</a>
+                    <a href="/contact" class="px-3 py-2 rounded-lg text-sm font-semibold transition-colors {% if active_page=='contact' %}bg-blue-600 text-white{% else %}text-gray-700 hover:bg-white/70{% endif %}">Contact</a>
+                    <a href="/predict" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors {% if active_page=='predict' %}bg-gray-900 text-white{% else %}bg-blue-600 text-white hover:bg-blue-700{% endif %}">
+                        <i data-feather="zap" class="w-4 h-4"></i>
+                        Predict
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 py-10 md:py-12">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-white/30 glass">
+        <div class="container mx-auto px-4 py-6 text-sm text-gray-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+            <div>© 2026 Sentiment Analysis</div>
+            <div class="text-gray-600">Built with Flask + scikit-learn</div>
+        </div>
+    </footer>
+
+    <script>
+        feather.replace();
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                feather.replace();
+            });
+        }
+    </script>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

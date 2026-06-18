@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block title %}About | Sentiment Analysis{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto space-y-10">
+    <div class="bg-white/95 backdrop-blur rounded-3xl shadow-xl p-6 md:p-10 border border-white/60 animate-fade-up">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs md:text-sm font-semibold">
+            <i data-feather="info" class="w-4 h-4"></i>
+            About the project
+        </div>
+
+        <h1 class="mt-4 text-3xl md:text-4xl font-bold text-gray-900">
+            A tiny, colorful lab for realtime text understanding.
+        </h1>
+        <p class="mt-4 text-gray-700 leading-relaxed text-sm md:text-base">
+            This sentiment analysis demo shows the full journey from raw text to prediction.
+            It uses labeled tweets to train a scikit‑learn model, serves predictions through a Flask API,
+            and wraps everything in a responsive, animated UI so you can feel the result instantly.
+        </p>
+
+        <div class="mt-8 grid md:grid-cols-3 gap-4">
+            <div class="card-tilt rounded-2xl border border-gray-200 p-5 bg-white/95">
+                <div class="flex items-center gap-2 font-semibold text-gray-900">
+                    <i data-feather="database" class="w-5 h-5 text-amber-500"></i>
+                    Data
+                </div>
+                <p class="mt-2 text-sm text-gray-700">
+                    Tweets labeled as positive, negative or neutral are stored in
+                    <code class="px-1 py-0.5 bg-gray-100 rounded">Tweets.csv</code>.
+                </p>
+            </div>
+            <div class="card-tilt rounded-2xl border border-gray-200 p-5 bg-white/95">
+                <div class="flex items-center gap-2 font-semibold text-gray-900">
+                    <i data-feather="cpu" class="w-5 h-5 text-emerald-500"></i>
+                    Model
+                </div>
+                <p class="mt-2 text-sm text-gray-700">
+                    A scikit‑learn pipeline is trained in a notebook and exported as
+                    <code class="px-1 py-0.5 bg-gray-100 rounded">sentiment_model.pkl</code>.
+                </p>
+            </div>
+            <div class="card-tilt rounded-2xl border border-gray-200 p-5 bg-white/95">
+                <div class="flex items-center gap-2 font-semibold text-gray-900">
+                    <i data-feather="server" class="w-5 h-5 text-sky-500"></i>
+                    API & UI
+                </div>
+                <p class="mt-2 text-sm text-gray-700">
+                    Flask exposes <code class="px-1 py-0.5 bg-gray-100 rounded">POST /predict</code>, and this site
+                    turns the JSON response into smooth, colorful visuals.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white/95 backdrop-blur rounded-3xl shadow-xl p-6 md:p-8 border border-white/60 animate-fade-up">
+            <h2 class="text-xl md:text-2xl font-semibold text-gray-900">Why this design?</h2>
+            <p class="mt-3 text-sm md:text-base text-gray-700 leading-relaxed">
+                The interface is intentionally bright and motion‑driven: gradients, soft floating cards,
+                and micro‑animations help you quickly see the difference between positive, negative,
+                and neutral messages. Every animation is subtle so the UI still feels clean and focused.
+            </p>
+            <ul class="mt-4 space-y-2 text-sm text-gray-700">
+                <li class="flex items-start gap-2">
+                    <i data-feather="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i>
+                    <span>Mobile‑first layout that scales smoothly up to desktop.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <i data-feather="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i>
+                    <span>Color semantic mapping (green = positive, red = negative, amber = neutral).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <i data-feather="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i>
+                    <span>Re‑usable animation utilities so you can add motion to new sections easily.</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="bg-white/95 backdrop-blur rounded-3xl shadow-xl p-6 md:p-8 border border-white/60 animate-fade-up">
+            <h2 class="text-xl md:text-2xl font-semibold text-gray-900">Where to go next</h2>
+            <p class="mt-3 text-sm md:text-base text-gray-700 leading-relaxed">
+                Treat this project as a starting point. You can plug in your own dataset, extend the model,
+                or connect the `/predict` endpoint to your application or dashboard.
+            </p>
+            <div class="mt-4 grid gap-3 text-sm text-gray-700">
+                <div class="card-tilt rounded-2xl border border-gray-200 bg-white/95 p-4 flex items-start gap-3">
+                    <i data-feather="sliders" class="w-4 h-4 text-indigo-500 mt-0.5"></i>
+                    <div>
+                        <p class="font-semibold text-gray-900">Tune the model</p>
+                        <p class="text-xs mt-1 text-gray-600">Experiment with different vectorizers and classifiers in the notebook.</p>
+                    </div>
+                </div>
+                <div class="card-tilt rounded-2xl border border-gray-200 bg-white/95 p-4 flex items-start gap-3">
+                    <i data-feather="cloud" class="w-4 h-4 text-sky-500 mt-0.5"></i>
+                    <div>
+                        <p class="font-semibold text-gray-900">Deploy anywhere</p>
+                        <p class="text-xs mt-1 text-gray-600">Use the Dockerfile to ship the same experience to cloud providers.</p>
+                    </div>
+                </div>
+                <div class="card-tilt rounded-2xl border border-gray-200 bg-white/95 p-4 flex items-start gap-3">
+                    <i data-feather="users" class="w-4 h-4 text-rose-500 mt-0.5"></i>
+                    <div>
+                        <p class="font-semibold text-gray-900">Adapt for your users</p>
+                        <p class="text-xs mt-1 text-gray-600">Swap copy, colors or icons to match your brand, keeping the motion and layout.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

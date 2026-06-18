@@ -1,0 +1,253 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | Sentiment Analysis{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto space-y-10">
+    <div class="grid lg:grid-cols-2 gap-6 items-stretch">
+        <!-- Hero / Left -->
+        <div class="bg-white/95 backdrop-blur rounded-3xl shadow-2xl p-6 md:p-10 border border-white/60 relative overflow-hidden animate-fade-up">
+            <div class="hero-orbit hidden md:block"></div>
+            <div class="relative z-10">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs md:text-sm font-semibold text-white badge-glow shadow-md">
+                    <i data-feather="zap" class="w-4 h-4"></i>
+                    Realtime AI Sentiment Engine
+                </div>
+
+                <h1 class="mt-4 text-3xl md:text-5xl font-extrabold text-gray-900 leading-tight">
+                    Understand emotions
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-emerald-500 to-indigo-600">
+                        behind every message.
+                    </span>
+                </h1>
+                <p class="mt-4 text-gray-700 text-base md:text-lg leading-relaxed max-w-xl">
+                    Paste customer feedback, reviews or tweets and see how people really feel —
+                    in a clean, colorful and realtime experience powered by Flask + scikit‑learn.
+                </p>
+
+                <div class="mt-7 flex flex-col sm:flex-row gap-3">
+                    <a href="/predict" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 shadow-lg shadow-blue-500/30">
+                        <i data-feather="activity" class="w-5 h-5"></i>
+                        Start Live Prediction
+                    </a>
+                    <a href="/about" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/90 text-gray-900 font-semibold border border-gray-200 hover:bg-gray-50">
+                        <i data-feather="info" class="w-5 h-5"></i>
+                        How it works
+                    </a>
+                </div>
+
+                <div class="mt-8 grid sm:grid-cols-3 gap-3">
+                    <div class="card-tilt rounded-2xl border border-gray-200 bg-white/90 p-4">
+                        <div class="flex items-center gap-2 font-semibold text-gray-900">
+                            <i data-feather="clock" class="w-5 h-5 text-emerald-500"></i>
+                            Fast
+                        </div>
+                        <p class="mt-2 text-sm text-gray-700">Realtime responses from a lightweight ML model.</p>
+                    </div>
+                    <div class="card-tilt rounded-2xl border border-gray-200 bg-white/90 p-4">
+                        <div class="flex items-center gap-2 font-semibold text-gray-900">
+                            <i data-feather="layout" class="w-5 h-5 text-sky-500"></i>
+                            Responsive
+                        </div>
+                        <p class="mt-2 text-sm text-gray-700">Polished experience that adapts to any screen.</p>
+                    </div>
+                    <div class="card-tilt rounded-2xl border border-gray-200 bg-white/90 p-4">
+                        <div class="flex items-center gap-2 font-semibold text-gray-900">
+                            <i data-feather="code" class="w-5 h-5 text-violet-500"></i>
+                            Simple API
+                        </div>
+                        <p class="mt-2 text-sm text-gray-700"><code class="px-1 py-0.5 bg-gray-100 rounded">POST /predict</code> returns JSON.</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 grid grid-cols-3 gap-4 text-xs sm:text-sm text-gray-600">
+                    <div class="rounded-2xl bg-white/70 border border-white/80 px-3 py-3 flex flex-col gap-1">
+                        <span class="text-[11px] uppercase tracking-wide text-gray-400">Trained on</span>
+                        <span class="font-semibold text-gray-900">14k+ tweets</span>
+                    </div>
+                    <div class="rounded-2xl bg-white/70 border border-white/80 px-3 py-3 flex flex-col gap-1">
+                        <span class="text-[11px] uppercase tracking-wide text-gray-400">Latency</span>
+                        <span class="font-semibold text-gray-900">&lt; 200ms local</span>
+                    </div>
+                    <div class="rounded-2xl bg-white/70 border border-white/80 px-3 py-3 flex flex-col gap-1">
+                        <span class="text-[11px] uppercase tracking-wide text-gray-400">Integration</span>
+                        <span class="font-semibold text-gray-900">1 endpoint</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right column / Slider demo -->
+        <div class="bg-white/95 backdrop-blur rounded-3xl shadow-2xl p-6 md:p-10 border border-white/60 flex flex-col gap-6 animate-fade-up">
+            <div class="flex items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-bold text-gray-900">Live preview</h2>
+                    <p class="mt-1 text-gray-600 text-sm md:text-base">See how different messages feel across sentiments.</p>
+                </div>
+                <a href="/predict" class="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-800">
+                    Open full demo
+                    <i data-feather="external-link" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div id="heroSlider" class="relative overflow-hidden rounded-2xl border border-gray-200 bg-slate-950 text-slate-50">
+                <!-- Slide 1 -->
+                <div class="hero-slide px-5 py-5 md:px-6 md:py-6 space-y-3" data-hero-slide data-sentiment="positive">
+                    <div class="flex items-center justify-between text-xs text-emerald-300/80">
+                        <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5">
+                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Realtime sentiment
+                        </span>
+                        <span>positive</span>
+                    </div>
+                    <p class="text-sm md:text-base leading-relaxed text-slate-50">
+                        “The team was incredibly helpful and the flight experience was smooth from start to finish.”
+                    </p>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-800 text-xs text-slate-400">
+                        <span class="inline-flex items-center gap-1">
+                            <i data-feather="smile" class="w-4 h-4 text-emerald-400"></i>
+                            positive
+                        </span>
+                        <span>confidence 0.97</span>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="hero-slide hidden px-5 py-5 md:px-6 md:py-6 space-y-3" data-hero-slide data-sentiment="negative">
+                    <div class="flex items-center justify-between text-xs text-red-300/80">
+                        <span class="inline-flex items-center gap-1 rounded-full bg-red-500/20 px-2 py-0.5">
+                            <span class="h-1.5 w-1.5 rounded-full bg-red-400 animate-pulse"></span>
+                            Realtime sentiment
+                        </span>
+                        <span>negative</span>
+                    </div>
+                    <p class="text-sm md:text-base leading-relaxed text-slate-50">
+                        “Support kept bouncing me between agents, and I still don’t have a clear answer to my issue.”
+                    </p>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-800 text-xs text-slate-400">
+                        <span class="inline-flex items-center gap-1">
+                            <i data-feather="frown" class="w-4 h-4 text-red-400"></i>
+                            negative
+                        </span>
+                        <span>confidence 0.89</span>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="hero-slide hidden px-5 py-5 md:px-6 md:py-6 space-y-3" data-hero-slide data-sentiment="neutral">
+                    <div class="flex items-center justify-between text-xs text-amber-300/80">
+                        <span class="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2 py-0.5">
+                            <span class="h-1.5 w-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+                            Realtime sentiment
+                        </span>
+                        <span>neutral</span>
+                    </div>
+                    <p class="text-sm md:text-base leading-relaxed text-slate-50">
+                        “The flight was okay. Nothing special, but it left on time and arrived as scheduled.”
+                    </p>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-800 text-xs text-slate-400">
+                        <span class="inline-flex items-center gap-1">
+                            <i data-feather="meh" class="w-4 h-4 text-amber-300"></i>
+                            neutral
+                        </span>
+                        <span>confidence 0.74</span>
+                    </div>
+                </div>
+
+                <!-- Slider controls -->
+                <div class="absolute inset-x-0 bottom-2 flex items-center justify-between px-4 text-[11px] text-slate-400/80 pointer-events-none">
+                    <div class="inline-flex items-center gap-1">
+                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        auto‑cycling demo
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <button type="button" class="hero-dot h-1.5 w-1.5 rounded-full bg-slate-500 pointer-events-auto" data-hero-dot="0"></button>
+                        <button type="button" class="hero-dot h-1.5 w-1.5 rounded-full bg-slate-600 pointer-events-auto" data-hero-dot="1"></button>
+                        <button type="button" class="hero-dot h-1.5 w-1.5 rounded-full bg-slate-600 pointer-events-auto" data-hero-dot="2"></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-3 text-xs md:text-sm text-gray-700">
+                <div class="card-tilt rounded-2xl bg-white/90 border border-gray-200 p-4 flex gap-3">
+                    <div class="h-8 w-8 rounded-full bg-gradient-to-tr from-emerald-400 to-sky-500 flex items-center justify-center text-white">
+                        <i data-feather="layers" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-gray-900">End‑to‑end pipeline</p>
+                        <p class="text-xs text-gray-600 mt-1">Data → model → API → UI, all in one repo.</p>
+                    </div>
+                </div>
+                <div class="card-tilt rounded-2xl bg-white/90 border border-gray-200 p-4 flex gap-3">
+                    <div class="h-8 w-8 rounded-full bg-gradient-to-tr from-violet-500 to-fuchsia-500 flex items-center justify-center text-white">
+                        <i data-feather="monitor" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-gray-900">Beautiful on any device</p>
+                        <p class="text-xs text-gray-600 mt-1">Optimized spacing, motion and contrast.</p>
+                    </div>
+                </div>
+                <div class="card-tilt rounded-2xl bg-white/90 border border-gray-200 p-4 flex gap-3 md:col-span-1 col-span-2">
+                    <div class="h-8 w-8 rounded-full bg-gradient-to-tr from-amber-400 to-rose-500 flex items-center justify-center text-white">
+                        <i data-feather="github" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-gray-900">Developer‑friendly</p>
+                        <p class="text-xs text-gray-600 mt-1">Clean Flask routes, simple HTML templates, and a single `/predict` endpoint.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Simple hero slider with auto-play and dots
+    (function () {
+        const slides = Array.from(document.querySelectorAll('[data-hero-slide]'));
+        const dots = Array.from(document.querySelectorAll('[data-hero-dot]'));
+        if (!slides.length || !dots.length) return;
+
+        let current = 0;
+        let timer;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.remove('hidden');
+                } else {
+                    slide.classList.add('hidden');
+                }
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('bg-slate-500', i === index);
+                dot.classList.toggle('bg-slate-600', i !== index);
+            });
+            current = index;
+            feather.replace();
+        }
+
+        function nextSlide() {
+            const next = (current + 1) % slides.length;
+            showSlide(next);
+        }
+
+        function startTimer() {
+            clearInterval(timer);
+            timer = setInterval(nextSlide, 5000);
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+                startTimer();
+            });
+        });
+
+        showSlide(0);
+        startTimer();
+    })();
+</script>
+{% endblock %}
